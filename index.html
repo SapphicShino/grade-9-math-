@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 Geometry Mastery Quiz - Undefined Terms</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #333; padding: 20px; }
+        .container { background: white; width: 100%; max-width: 850px; padding: 40px; border-radius: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); text-align: center; }
+        h1 { color: #1e272e; margin-bottom: 8px; font-weight: 700; }
+        .subtitle { color: #57606f; margin-bottom: 30px; font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-start, .btn-restart, .btn-next { background-color: #05c46b; color: white; border: none; padding: 16px 36px; font-size: 18px; border-radius: 50px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 6px 20px rgba(5, 196, 107, 0.3); margin-top: 20px; }
+        .btn-start:hover, .btn-restart:hover, .btn-next:hover { transform: translateY(-3px); background-color: #04a75b; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 25px; }
+        .choice-btn { padding: 22px 20px; border: none; border-radius: 16px; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.2s, opacity 0.2s; color: white; display: flex; align-items: center; justify-content: center; min-height: 90px; line-height: 1.4; }
+        .choice-btn:hover { transform: scale(1.02); }
+        .choice-btn:active { transform: scale(0.98); }
+        
+        /* Vibrant Aesthetic Quiz Colors */
+        .color-0 { background-color: #ff5e57; } 
+        .color-1 { background-color: #4bcffa; color: #1e272e; } 
+        .color-2 { background-color: #ffdd59; color: #1e272e; } 
+        .color-3 { background-color: #5758bb; } 
+        
+        .hidden { display: none !important; }
+        #question-text { font-size: 22px; font-weight: 600; margin-bottom: 25px; color: #1e272e; line-height: 1.5; text-align: left; padding: 0 10px; border-left: 5px solid #05c46b; }
+        
+        /* Feedback Box */
+        .feedback-box { margin-top: 30px; padding: 25px; border-radius: 16px; text-align: left; animation: slideUp 0.4s ease-in-out; }
+        .feedback-wrong { background-color: #fff5f5; border-left: 6px solid #ff5e57; color: #c0392b; }
+        .feedback-correct { background-color: #f1fbf7; border-left: 6px solid #05c46b; color: #27ae60; }
+        .feedback-title { font-weight: 700; font-size: 19px; margin-bottom: 6px; }
+        .feedback-expl { font-weight: normal; font-size: 15px; margin-top: 8px; color: #2c3e50; line-height: 1.6; }
+        
+        /* Summary Box */
+        .summary-box { background-color: #f8f9fa; padding: 30px; border-radius: 18px; text-align: left; margin-top: 25px; height: 350px; overflow-y: auto; font-size: 15px; line-height: 1.7; border: 1px solid #dcdde1; }
+        .summary-box h3 { color: #3d3d3d; margin-bottom: 8px; margin-top: 20px; font-weight: 700; border-bottom: 2px solid #edf2f7; padding-bottom: 4px; }
+        .summary-box strong { color: #05c46b; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .choice-btn { min-height: 75px; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="start-screen">
+            <h1>Geometry Mastery Exam</h1>
+            <p class="subtitle">DepEd Curriculum: Undefined Terms, Rays, & Angles</p>
+            <button class="btn-start" onclick="startQuiz()">Start 50-Question Challenge</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div id="progress" class="subtitle">Question 1 of 50</div>
+            <h2 id="question-text">Loading question...</h2>
+            
+            <div class="grid" id="choices-grid">
+                <button class="choice-btn color-0" onclick="selectAnswer(0)"></button>
+                <button class="choice-btn color-1" onclick="selectAnswer(1)"></button>
+                <button class="choice-btn color-2" onclick="selectAnswer(2)"></button>
+                <button class="choice-btn color-3" onclick="selectAnswer(3)"></button>
+            </div>
+
+            <div id="feedback-area" class="hidden">
+                <div id="feedback-box" class="feedback-box">
+                    <div id="feedback-title">Status</div>
+                    <div id="feedback-text" style="font-weight: 600; margin-top: 4px;"></div>
+                    <div id="feedback-expl" class="feedback-expl"></div>
+                </div>
+                <button class="btn-next" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </div>
+
+        <div id="end-screen" class="hidden">
+            <h1>Exam Complete! 🎉</h1>
+            <p id="final-score" class="subtitle" style="font-size: 24px; color: #1e272e; margin: 15px 0;"></p>
+            
+            <div class="summary-box">
+                <h2>📐 Curriculum Review Summary Guide</h2>
+                <p>Review this master sheet to reinforce your foundational knowledge of geometry basics:</p>
+                
+                <h3>1. The Three Undefined Terms</h3>
+                <p>• <strong>Point:</strong> Describes a location. It has no actual size, no length, width, or depth. It is represented by a dot and named using a single <em>Capital Letter</em> (e.g., Point P).</p>
+                <p>• <strong>Line:</strong> A straight path composed of infinite points that extends forever in two opposite directions. It has 1 dimension (length) but no thickness. It is named by any <em>two points on the line</em> with a double-arrow bar over them (e.g., Line AB) or by a single lowercase script letter (e.g., line <em>l</em>).</p>
+                <p>• <strong>Plane:</strong> A flat surface extending infinitely in 2 dimensions (length and width) without thickness. It is named using a single <em>capital script letter</em> (e.g., Plane M) or by listing <em>three non-collinear points</em> sitting on it (e.g., Plane ABC).</p>
+
+                <h3>2. Subsets & Derived Terms</h3>
+                <p>• <strong>Ray:</strong> A portion of a line that begins at a strict starting point (endpoint) and continues infinitely in only one direction. When naming a ray, the <em>endpoint must always be written first</em> (e.g., Ray AB starts at A and goes through B).</p>
+                <p>• <strong>Angle:</strong> A geometric figure created by two distinct rays sharing a common endpoint called the <strong>vertex</strong>. The rays are known as the sides of the angle. It is named using three letters with the vertex strictly placed in the middle (e.g., Angle ABC where B is the vertex).</p>
+
+                <h3>3. Key Postulates & Relationships</h3>
+                <p>• <strong>Collinear vs Coplanar:</strong> Points that lie on the exact same straight line are <em>collinear</em>. Points or lines that sit flat on the exact same surface plane are <em>coplanar</em>.</p>
+                <p>• <strong>Intersections:</strong> When two distinct lines cross each other, their intersection forms exactly <strong>one point</strong>. When two distinct flat planes cross each other, their intersection forms exactly <strong>one straight line</strong>.</p>
+            </div>
+
+            <button class="btn-restart" onclick="restartQuiz()">Retake Exam</button>
+        </div>
+    </div>
+
+    <script>
+        const q = [
+            { q: "Which of the following has no dimension, no length, width, or thickness, and merely describes a location?", c: ["Line", "Point", "Plane", "Ray"], a: 1, e: "A point is completely dimension-free. It has no physical size and serves exclusively to mark an exact location in space." },
+            { q: "How many dimensions does a geometric Line possess?", c: ["Zero dimensions", "One dimension", "Two dimensions", "Three dimensions"], a: 1, e: "A line has exactly one dimension: length. It extends infinitely in two opposite directions but has no width or thickness." },
+            { q: "What is a flat surface that extends infinitely in all directions along its length and width called?", c: ["Plane", "Line", "Point", "Segment"], a: 0, e: "A plane is a two-dimensional flat surface possessing infinite length and width, but zero thickness." },
+            { q: "Why are points, lines, and planes classified as 'undefined terms' in geometry?", c: ["They cannot be named", "They lack mathematical value", "They cannot be precisely defined without using other geometric terms that also need definition", "They do not exist in real life"], a: 2, e: "Undefined terms form the starting foundations of geometry. They are described rather than formalistically defined to avoid circular logic." },
+            { q: "What is the correct way to write the name of a Point?", c: ["A lowercase script letter (a)", "A capital letter (A)", "Two capital letters (AB)", "A number (1)"], a: 1, e: "Points are universally named using a single capital block letter, such as Point A or Point B." },
+            { q: "Which symbol or method can NOT be used to name a Line?", c: ["A single lowercase script letter like line 'm'", "Two capital letters representing points on it with a double-arrow bar", "A single capital letter like Line M", "Listing any two distinct points situated along the line"], a: 2, e: "A single capital letter is strictly reserved for points or planes. Lines require either a lowercase letter or a pair of points." },
+            { q: "How many points are required to name a Plane if you are not using a single script capital letter?", c: ["Two collinear points", "Three non-collinear points", "Four points in a square", "One point"], a: 1, e: "A plane can be named using three points, provided they are non-collinear (not sitting on the same straight line)." },
+            { q: "What real-world object best models the geometric concept of a Point?", c: ["The flat surface of a whiteboard", "A taut piece of string", "The tip of a sharp pencil", "A laser beam"], a: 2, e: "The pin-point tip of a sharp pencil or a needle perfectly represents a single, size-less location in space (a point)." },
+            { q: "Which real-world example serves as an excellent model for a geometric Plane?", c: ["A long straight highway", "The smooth, flat surface of a calm lake", "The corner where two walls meet", "A single speck of dust"], a: 1, e: "A smooth, flat surface like a calm lake, a tabletop, or a floor serves as a physical representation of a plane." },
+            { q: "A perfectly straight, endless power line stretching across the sky is an excellent model for a:", c: ["Point", "Line", "Plane", "Angle"], a: 1, e: "Because it forms a straight path extending out across a long distance, it serves as an excellent physical representation of a line." },
+            { q: "What is defined as a portion of a line that consists of one fixed endpoint and extends infinitely in one direction?", c: ["Segment", "Ray", "Angle", "Plane"], a: 1, e: "A ray breaks away from a line by establishing a hard start point (endpoint) while traveling endlessly toward the other side." },
+            { q: "When naming Ray AB, which letter must always be written first?", c: ["The letter B", "The letter A, because it is the endpoint", "Either letter can come first", "The letter that comes first alphabetically"], a: 1, e: "When naming a ray, you must always state its starting endpoint first. Ray AB originates at point A and travels through point B." },
+            { q: "Is Ray AB the exact same geometric figure as Ray BA?", c: ["Yes, they contain the same letters", "Yes, they travel along the same line", "No, because they have different starting endpoints and point in opposite directions", "No, because one is longer than the other"], a: 2, e: "They are completely different. Ray AB starts at point A and goes toward B, while Ray BA starts at point B and travels toward A." },
+            { q: "What figure is formed by two separate rays that share the exact same common endpoint?", c: ["A line", "An angle", "A plane", "A segment"], a: 1, e: "An angle is formed when two rays spread apart from a shared, central endpoint." },
+            { q: "In the context of an angle, what is the shared common endpoint of the two rays called?", c: ["The Center", "The Vertex", "The Arm", "The Intersection"], a: 1, e: "The point where the two rays connect to form an angle is officially designated as the vertex." },
+            { q: "If you are naming an angle using three letters, Angle XYZ, which letter represents the vertex?", c: ["Letter X", "Letter Y", "Letter Z", "Any of the letters"], a: 1, e: "When utilizing three-letter notation for an angle, the vertex letter must always reside directly in the center." },
+            { q: "What are the two rays that form an angle called?", c: ["Vertices", "Segments", "Sides or arms", "Intersections"], a: 2, e: "The two rays extending outward from the vertex are referred to as the sides of the angle." },
+            { q: "What does the term 'Collinear Points' mean?", c: ["Points that lie on the same plane", "Points that lie on the exact same straight line", "Points that never meet", "Points that form a triangle"], a: 1, e: "'Co-' means together, and '-linear' means line. Collinear points are points that line up on the same straight line." },
+            { q: "What does the term 'Coplanar' mean when describing geometric figures?", c: ["Lines or points that lie flat on the exact same plane", "Lines that cross each other at a single point", "Rays pointing in opposite directions", "Figures existing in three dimensions"], a: 0, e: "Coplanar items share membership within the same flat surface plane." },
+            { q: "If three points are positioned such that no single straight line can pass through all three, they are:", c: ["Collinear", "Non-collinear", "Coplanar", "Non-coplanar"], a: 1, e: "Points that do not share a single straight line path are non-collinear." },
+            { q: "According to geometric postulates, what is formed by the intersection of two distinct crossing lines?", c: ["A line", "A point", "A plane", "A ray"], a: 1, e: "When two straight lines cross, they can only meet at exactly one singular coordinate location—a point." },
+            { q: "When two separate flat surfaces (planes) intersect, what geometric figure is formed at their intersection?", c: ["A point", "A line", "A segment", "A square"], a: 1, e: "Think of a folded piece of paper or where a wall meets the floor. The intersection of two planes forms a straight line." },
+            { q: "Complete the postulate: 'Through any two distinct points, there exists exactly...'", c: ["One plane", "One line", "Two lines", "An infinite number of lines"], a: 1, e: "You can draw exactly one unique straight line through any two points." },
+            { q: "A beam of light emitted from a flashlight is a wonderful real-world example of a:", c: ["Line", "Ray", "Plane", "Point"], a: 1, e: "The flashlight serves as the starting endpoint, and the beam travels outward infinitely in one straight path, modeling a ray." },
+            { q: "Which of these is the correct symbol representation for a line passing through points C and D?", c: ["CD with a single-headed arrow bar above", "CD with a plain bar above", "CD with a double-headed arrow bar above", "CD with no marking"], a: 2, e: "A double-headed arrow bar placed above two points designates a true geometric line." },
+            { q: "What type of letters are traditionally used to name a single plane, such as Plane Q?", c: ["Lowercase italic letters", "Capital letters", "Numbers", "Greek lowercase symbols"], a: 1, e: "Planes are typically named with a single uppercase letter or by listing three non-collinear points." },
+            { q: "If points A, B, and C all sit on line l, then points A, B, and C are considered:", c: ["Coplanar but non-collinear", "Collinear", "Intersecting", "Vertices"], a: 1, e: "Since they reside on the same line, they are collinear." },
+            { q: "Can a line exist entirely inside a single plane?", c: ["Yes, and all its points are coplanar with the plane", "No, lines can only cross through planes", "Only if the line is short", "No, lines only exist in 1D space"], a: 0, e: "A flat plane can completely contain lines; those lines and their constituent points are considered coplanar." },
+            { q: "What geometric figure is defined as having length and width but no depth/thickness?", c: ["Point", "Line", "Plane", "Space"], a: 2, e: "A plane covers two dimensions (length and width) but lacks depth or thickness." },
+            { q: "If two rays share an endpoint and point in completely opposite directions to form a straight line, they are called:", c: ["Parallel rays", "Opposite rays", "Perpendicular rays", "Adjacent rays"], a: 1, e: "Opposite rays share a vertex and face 180 degrees away from each other, seamlessly merging into a straight line." },
+            { q: "Which of the following can be measured?", c: ["A line", "A ray", "An angle's opening/degree", "A point"], a: 2, e: "Points, lines, and rays extend infinitely or have no size, making them unmeasurable. An angle's rotation can be measured in degrees." },
+            { q: "When naming an angle with the letters PQR, where must the vertex Q be written?", c: ["At the front", "At the end", "In the middle", "It does not matter"], a: 2, e: "The vertex must be placed in the middle position when using three letters to designate an angle." },
+            { q: "If Angle ABC has a vertex at B, can it also be named simply as 'Angle B'?", c: ["Yes, if it is the only angle sharing that vertex", "No, never", "Only if it measures 90 degrees", "Yes, always, no matter what"], a: 0, e: "You can name an angle by its single vertex letter as long as no other angles share that vertex, preventing ambiguity." },
+            { q: "What do we call the collection of all points located outside the rays forming an angle?", c: ["Interior of the angle", "Exterior of the angle", "Vertex space", "Boundary"], a: 1, e: "The area outside the structure of the angle's sides is referred to as the exterior." },
+            { q: "The ceiling and a wall of your classroom meet at a seam. This seam models the intersection of:", c: ["Two lines", "A point and a line", "Two planes", "Two points"], a: 2, e: "The ceiling represents one plane and the wall represents another. Their meeting seam is a line representing the intersection of two planes." },
+            { q: "How many planes can pass through three non-collinear points?", c: ["Exactly one unique plane", "Infinitely many planes", "Two planes", "Zero planes"], a: 0, e: "A fundamental postulate states that through any three non-collinear points, there exists exactly one unique plane." },
+            { q: "If a sheet of paper represents a plane, what does a small hole poked through the middle of it with a needle represent?", c: ["The intersection of a line and a plane forming a point", "The intersection of two lines", "An opposite ray", "A collinear sequence"], a: 0, e: "The needle acts as a line penetrating a plane; the entry hole represents the single point of intersection between a line and a plane." },
+            { q: "Which geometric concept has length but no width or thickness?", c: ["Point", "Line", "Plane", "Angle"], a: 1, e: "A line is a one-dimensional path possessing infinite length but absolutely zero width." },
+            { q: "If points R, S, and T form a straight line, what can be concluded about them?", c: ["They are coplanar only", "They are collinear", "They form an angle", "They are parallel"], a: 1, e: "Points tracking along a singular straight path are by definition collinear." },
+            { q: "What notation uses a number inside the opening of an angle to name it?", c: ["Angle 1", "Degree 1", "Vertex 1", "Ray 1"], a: 0, e: "Angles can be named by placing a number inside their opening near the vertex, written as Angle 1." },
+            { q: "Which statement about a point is FALSE?", c: ["It can be represented by a dot", "It has no length or width", "It can be measured with a ruler", "It is an undefined term"], a: 2, e: "Because a point has zero physical size or dimensions, it is impossible to measure its length or width with a ruler." },
+            { q: "The surface of a standard flat smartphone screen models which geometric concept?", c: ["Line", "Plane segment", "Point", "Ray"], a: 1, e: "The flat, smooth screen serves as a limited, physical subset of a two-dimensional plane." },
+            { q: "If Ray MN and Ray ML share the endpoint M, what is the name of the angle formed?", c: ["Angle MNL", "Angle NML", "Angle MLN", "Angle LNM"], a: 1, e: "Since M is the shared endpoint, it serves as the vertex and must be placed in the middle: Angle NML (or L2M2N)." },
+            { q: "Two lines that lie in the same plane but never intersect are called parallel lines. Are they coplanar?", c: ["No, they are non-coplanar", "Yes, because they exist in the same plane", "Only if they contain three points", "They form an angle"], a: 1, e: "By definition, lines that share the same surface plane are coplanar, even if they run parallel and never cross." },
+            { q: "What is the boundary dividing the interior and exterior of an angle?", c: ["The vertex alone", "The two rays (sides) of the angle", "The plane itself", "An intersecting line"], a: 1, e: "The two structural rays forming the sides of the angle act as the boundary lines separating the interior space from the exterior space." },
+            { q: "If you name a line as Line XY, can you also call it Line YX?", c: ["No, order matters for lines", "Yes, order does not matter when naming a line", "Only if X comes before Y", "Only if it is a ray"], a: 1, e: "A line extends in both directions equally, so reversing the points when naming it preserves the exact same geometric figure." },
+            { q: "If a drawing shows Plane ABC, what can we safely assume about points A, B, and C?", c: ["They are collinear", "They are non-collinear and reside on the same plane", "They form a straight line", "They do not exist"], a: 1, e: "To name a plane using three points, those points must be non-collinear and sit together on that plane." },
+            { q: "The corners of a room where three surfaces meet (two walls and a ceiling) represents what?", c: ["A point representing the intersection of planes", "A straight line", "An angle side", "An opposite ray"], a: 0, e: "The precise corner vertex where three planes converge forms a single point." },
+            { q: "What is the primary difference between a line and a ray?", c: ["A line has no thickness; a ray does", "A line can be measured; a ray cannot", "A line extends infinitely in both directions; a ray has one endpoint and extends infinitely in one direction", "A line uses capital letters; a ray uses lowercase"], a: 2, e: "A line is endless on both sides, while a ray has a definitive starting node and shoots off endlessly in only one direction." },
+            { q: "What is the overarching purpose of learning undefined terms in geometry?", c: ["To measure shapes with rulers", "To build a foundation for defining all other geometric shapes, properties, and proofs", "To solve algebraic equations", "To understand 3D printing"], a: 1, e: "Undefined terms serve as the building blocks. Without establishing points, lines, and planes first, it is impossible to define triangles, polygons, coordinate geometry, or geometric proofs." }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // DOM Elements
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const endScreen = document.getElementById('end-screen');
+        const progressText = document.getElementById('progress');
+        const questionText = document.getElementById('question-text');
+        const choicesButtons = document.querySelectorAll('.choice-btn');
+        const choicesGrid = document.getElementById('choices-grid');
+        const feedbackArea = document.getElementById('feedback-area');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+        const feedbackExpl = document.getElementById('feedback-expl');
+        const finalScoreText = document.getElementById('final-score');
+
+        function startQuiz() {
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            endScreen.classList.add('hidden');
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            feedbackArea.classList.add('hidden');
+            choicesGrid.style.pointerEvents = "auto";
+            
+            const currentData = q[currentQuestionIndex];
+            progressText.innerText = `Question ${currentQuestionIndex + 1} of ${q.length}`;
+            questionText.innerText = currentData.q;
+
+            choicesButtons.forEach((btn, index) => {
+                btn.innerText = currentData.c[index];
+                btn.style.opacity = "1";
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            choicesGrid.style.pointerEvents = "none";
+            const currentData = q[currentQuestionIndex];
+            feedbackArea.classList.remove('hidden');
+
+            choicesButtons.forEach((btn, index) => {
+                if (index !== selectedIndex) {
+                    btn.style.opacity = "0.35";
+                }
+            });
+
+            feedbackExpl.innerText = currentData.e;
+
+            if (selectedIndex === currentData.a) {
+                score++;
+                feedbackBox.className = "feedback-box feedback-correct";
+                feedbackTitle.innerText = "✨ Excellent!";
+                feedbackText.innerText = "Correct Choice: " + currentData.c[currentData.a];
+            } else {
+                feedbackBox.className = "feedback-box feedback-wrong";
+                feedbackTitle.innerText = "❌ Keep Learning!";
+                feedbackText.innerText = "The correct answer was: " + currentData.c[currentData.a];
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < q.length) {
+                loadQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        function showEndScreen() {
+            quizScreen.classList.add('hidden');
+            endScreen.classList.remove('hidden');
+            finalScoreText.innerText = `Your Score: ${score} / ${q.length} (${Math.round((score/q.length)*100)}%)`;
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>
